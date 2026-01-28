@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: chatrooms
+    runtime: node
+    # Debug: print working directories and versions, then install from the repo root
+    # This helps surface why Render may be using /opt/render/project/src during the build
+    buildCommand: pwd && ls -la .. && ls -la . && node -v && npm -v && npm --prefix .. install
+    startCommand: npm --prefix .. start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000

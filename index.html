@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatRooms - Free Chat Rooms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">💬 ChatRooms</h1>
+                <p class="tagline">Free Chat Rooms for Everyone</p>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar - Room List -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Chat Rooms</h2>
+                    <button class="btn-new-room" title="Create new room">+</button>
+                </div>
+                
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchRooms" 
+                        placeholder="Search rooms..." 
+                        class="search-input"
+                    >
+                </div>
+
+                <div class="rooms-list" id="roomsList">
+                    <!-- Rooms will be loaded here -->
+                </div>
+            </aside>
+
+            <!-- Main Chat Area -->
+            <main class="chat-area">
+                <div id="noChatSelected" class="no-chat-selected">
+                    <div class="welcome-message">
+                        <h2>Welcome to ChatRooms</h2>
+                        <p>Select a room from the list to start chatting, or create a new room to get started!</p>
+                        <button class="btn btn-primary" id="createRoomBtn">Create a Room</button>
+                    </div>
+                </div>
+
+                <div id="chatContainer" class="chat-container" style="display: none;">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-header-content">
+                            <h2 id="roomName"></h2>
+                            <p id="roomDescription"></p>
+                        </div>
+                        <div class="header-stats">
+                            <span id="userCount" class="user-count">0 users online</span>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="messages" id="messagesContainer">
+                        <!-- Messages will be loaded here -->
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="message-input-area">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="messageInput" 
+                                placeholder="Type your message..." 
+                                class="message-input"
+                            >
+                            <button id="sendBtn" class="btn-send">Send</button>
+                        </div>
+                        <div class="input-actions">
+                            <label class="file-upload-label" title="Attach emoji">
+                                😊
+                                <input type="hidden" id="emojiBtn">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Users Sidebar -->
+            <aside class="users-sidebar">
+                <div class="sidebar-header">
+                    <h3>Online Users</h3>
+                </div>
+                <div class="users-list" id="usersList">
+                    <!-- Users will be loaded here -->
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Room Modal -->
+    <div id="createRoomModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Chat Room</h2>
+                <button class="modal-close" id="closeCreateRoomModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="createRoomForm">
+                    <div class="form-group">
+                        <label for="roomNameInput">Room Name *</label>
+                        <input 
+                            type="text" 
+                            id="roomNameInput" 
+                            placeholder="e.g., Gaming Enthusiasts" 
+                            required
+                            maxlength="50"
+                        >
+                        <small id="nameCharCount">0/50</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomDescInput">Description</label>
+                        <textarea 
+                            id="roomDescInput" 
+                            placeholder="What is this room about?" 
+                            maxlength="200"
+                            rows="3"
+                        ></textarea>
+                        <small id="descCharCount">0/200</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomCategoryInput">Category</label>
+                        <select id="roomCategoryInput">
+                            <option value="General">General</option>
+                            <option value="Gaming">Gaming</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Music">Music</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelCreateRoom">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Room</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Username Modal -->
+    <div id="usernameModal" class="modal show">
+        <div class="modal-content modal-sm">
+            <div class="modal-header">
+                <h2>Choose Your Username</h2>
+            </div>
+            <div class="modal-body">
+                <form id="usernameForm">
+                    <div class="form-group">
+                        <label for="usernameInput">Username *</label>
+                        <input 
+                            type="text" 
+                            id="usernameInput" 
+                            placeholder="Enter your username" 
+                            required
+                            maxlength="20"
+                        >
+                        <small>3-20 characters</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

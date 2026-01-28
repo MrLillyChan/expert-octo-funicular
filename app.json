@@ -1,0 +1,11 @@
+{
+  "name": "ChatRooms",
+  "description": "Free Chat Rooms with Video Calling",
+  "root": ".",
+  "buildDir": ".",
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}
